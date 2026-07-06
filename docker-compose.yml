@@ -1,0 +1,17 @@
+services:
+  github2synology:
+    build: .
+    image: github2synology:latest
+    container_name: github2synology
+    restart: unless-stopped
+    environment:
+      # set OAUTH_TOKEN in a sibling .env file (see .env.example) - the
+      # script itself will refuse to run and log a clear error if it's blank
+      OAUTH_TOKEN: ${OAUTH_TOKEN:-}
+      CLONE_PROTOCOL: ${CLONE_PROTOCOL:-https}
+      RUN_INTERVAL: ${RUN_INTERVAL:-86400}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - ${BACKUP_HOST_PATH:-./backup}:/backup
+      # Only needed when CLONE_PROTOCOL=ssh - mount your key(s) read-only:
+      # - ~/.ssh:/home/backup/.ssh:ro
