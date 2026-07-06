@@ -50,8 +50,11 @@ find_git() {
     CANDIDATES="
         /usr/bin/git
         /usr/local/bin/git
+        /usr/local/git/bin/git
         /var/packages/Git/target/usr/bin/git
+        /var/packages/Git/target/usr/local/git/bin/git
         /volume1/@appstore/Git/usr/bin/git
+        /volume1/@appstore/Git/usr/local/git/bin/git
         /volume1/@appstore/git/bin/git
     "
     for CANDIDATE in ${CANDIDATES}; do
