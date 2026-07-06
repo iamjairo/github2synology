@@ -17,16 +17,20 @@
 #    silently doing nothing.
 #  - Continues past a single repo/wiki failure instead of aborting the run.
 
+# All settings below can be hard-coded here OR supplied as environment
+# variables of the same name (handy when running under Docker) - an
+# environment variable always takes precedence over the default shown.
+
 # token from https://github.com/settings/tokens (classic) or
 # https://github.com/settings/personal-access-tokens/new (fine-grained)
-OAUTH_TOKEN="[PUT YOUR TOKEN HERE BETWEEN THE QUOTES]"
+OAUTH_TOKEN="${OAUTH_TOKEN:-[PUT YOUR TOKEN HERE BETWEEN THE QUOTES]}"
 # where should the files be saved
-BACKUP_PATH="/volume1/serverBackups/github/backup"
+BACKUP_PATH="${BACKUP_PATH:-/volume1/serverBackups/github/backup}"
 # how to clone: "ssh" (default, needs SSH agent forwarding/keys) or "https"
 # (uses the token itself for authentication, no SSH keys required)
-CLONE_PROTOCOL="ssh"
+CLONE_PROTOCOL="${CLONE_PROTOCOL:-ssh}"
 # override if auto-detection below doesn't find your git binary
-GIT_BIN=""
+GIT_BIN="${GIT_BIN:-}"
 
 # you shouldn't need to change anything below here.
 
@@ -65,7 +69,7 @@ find_git() {
 
 command -v curl >/dev/null 2>&1 || die "curl is required but was not found."
 command -v jq >/dev/null 2>&1 || die "jq is required but was not found."
-[ "${OAUTH_TOKEN}" != "[PUT YOUR TOKEN HERE BETWEEN THE QUOTES]" ] || die "Please set your OAUTH_TOKEN first."
+[ -n "${OAUTH_TOKEN}" ] && [ "${OAUTH_TOKEN}" != "[PUT YOUR TOKEN HERE BETWEEN THE QUOTES]" ] || die "Please set your OAUTH_TOKEN first."
 
 find_git
 log "Using git binary: ${GIT_BIN}"
